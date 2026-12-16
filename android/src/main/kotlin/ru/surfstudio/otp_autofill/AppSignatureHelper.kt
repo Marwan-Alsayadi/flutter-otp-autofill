@@ -22,7 +22,8 @@ class AppSignatureHelper(context: Context) : ContextWrapper(context) {
             val packageManager = packageManager
             val signatures = packageManager.getPackageInfo(packageName,
                     PackageManager.GET_SIGNATURES).signatures
-            signatures.mapNotNull { hash(packageName, it.toCharsString()) }
+            // PackageInfo.signatures is nullable from API 35+.
+            signatures?.mapNotNull { hash(packageName, it.toCharsString()) } ?: emptyList()
         } catch (e: PackageManager.NameNotFoundException) {
             emptyList()
         }
